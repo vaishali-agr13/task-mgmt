@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use App\Notifications\TaskNotification;
+use App\Notifications\TaskStatusUpdated; // <-- yaha import karo
+
 use App\Models\Task;
 use App\Models\User;
 
@@ -22,6 +24,7 @@ class TaskController extends Controller
    public function updateStatus(Request $request,$id)
     {
         $task = Task::findOrFail($id);
+       
 
         $task->status = $request->status;
 
@@ -32,10 +35,10 @@ class TaskController extends Controller
 
         foreach($admins as $admin)
         {
-            $admin->notify(new TaskNotification($task));
+            $admin->notify(new TaskStatusUpdated($task,auth()->user()));
         }
 
-        return back()->with('success','Status Updated');
+        return back()->with('success','Task status updated and admin notified');
     }
     
     public function store(Request $request)

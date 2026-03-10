@@ -65,4 +65,5 @@ Route::get('/admin/tasks/edit/{id}', [AdminTaskController::class,'createOrEdit']
 Route::delete('admin/tasks/{id}', [AdminTaskController::class, 'destroy'])->name('tasks.delete')->middleware('auth');
 
 
-Route::get('/notifications', [NotificationController::class,'index'])->name('notifications')->middleware('auth');
+Route::get('admin/notifications', [NotificationController::class,'index'])->name('admin.notifications')->middleware('auth');
+Route::get('user/notifications', [NotificationController::class,'getUserNotification'])->name('user.notifications')->middleware('auth');

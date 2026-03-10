@@ -46,9 +46,18 @@
 </li>
 
 <li class="nav-item">
-<a href="{{ route('notifications') }}" class="nav-link">
-<p>Notifications</p>
-</a>
+
+
+
+@if(auth()->user()->role == 'admin')
+    <a href="{{ route('admin.notifications') }}" class="nav-link">
+        Notifications
+    </a>
+@else
+    <a href="{{ route('user.notifications') }}" class="nav-link">
+        Notifications
+    </a>
+@endif
 </li>
 {{-- User links --}}
                     @elseif(auth()->user()->role == 'user')

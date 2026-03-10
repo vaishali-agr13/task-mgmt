@@ -9,9 +9,23 @@ class NotificationController extends Controller
 
     public function index()
     {
-        $notifications = auth()->user()->notifications;
+        $user = auth()->user();
+        $notifications = $user->notifications;
+        // unread notifications ko read mark karo
+        // $user->unreadNotifications->markAsRead();
+        $user->unreadNotifications()->update(['read_at' => now()]);
 
         return view('notifications.index', compact('notifications'));
     }
 
+    public function getUserNotification(){
+        $user = auth()->user();
+        $notifications = $user->notifications;
+        // unread notifications ko read mark karo
+        $user->unreadNotifications()->update(['read_at' => now()]);
+
+
+        return view('notifications.user_notification', compact('notifications'));
+    }
+    
 }

@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Notifications\TaskNotification;
+use App\Notifications\TaskAssigned;
+
 use App\Models\User;
 
 use App\Models\Project;
@@ -58,7 +59,7 @@ class TaskController extends Controller
             $task->update($request->all());
             $message = "Task updated successfully";
         } else {
-            Task::create([
+            $task = Task::create([
                             'project_id'=>$request->project_id,
                             'assigned_to'=>$request->assigned_to,
                             'title'=>$request->title,
@@ -67,6 +68,11 @@ class TaskController extends Controller
             $message = "Task created successfully";
         }
         
+
+        $user = User::find($request->assigned_to); // user ko find karo
+        if ($user) {
+                $user->notify(new TaskAssigned($task)); // Notification bhejo
+        }
         return redirect()->route('tasks.index')->with('success', 'Task created successfully!');
 
     }
@@ -104,7 +110,8 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->delete();
 
-        return redirect()->route('tasks.index')->with('success', 'Task deleted successfully');
+        return redirect()->route('tasks.index
+        ')->with('success', 'Task deleted successfully');
     }
 
     
